@@ -326,7 +326,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · GESTIÓN DE CALIDAD · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.5 · alineado con MF Calidad v5.5</footer>
+<footer>ODOO 17 ENTERPRISE · GESTIÓN DE CALIDAD · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.6 · alineado con MF Calidad v5.6</footer>
 
 <script>
 /* ================================================================= */
@@ -418,8 +418,8 @@ const PROCESSES = {
       },
       { n: '08', label: 'Liberación / rechazo', lane: 'sis', variant: 'sis',
         title: 'Liberación automática y rechazo total o parcial',
-        desc: 'Cuando el último control tiene resultado, el traslado se valida solo: lo aprobado sigue a su destino y lo rechazado pasa a un traslado propio hacia la ubicación de falla o de rechazo. <em>Rechazar Parcial</em> manda una parte a esa ubicación. C-10: el pago al proveedor se habilita al ingreso físico, independientemente del QC.',
-        tags: ['RQ-CAL-06', 'DFT44', 'decisión C-10'],
+        desc: 'Cuando el último control tiene resultado, el traslado se valida solo: lo aprobado sigue a su destino y lo rechazado pasa a un traslado propio hacia la ubicación de falla o de rechazo. <em>Rechazar Parcial</em> manda una parte a esa ubicación. Si el tipo tiene <em>Rechazo directo a la ubicación de rechazo</em>, no se elige ubicación de falla: lo que falla va a la ubicación de rechazo del tipo y, si es CD/SCRAP, baja la etiqueta A4 de scrap. C-10: el pago al proveedor se habilita al ingreso físico, independientemente del QC.',
+        tags: ['RQ-CAL-06', 'DFT44', 'rechazo directo · T03703', 'decisión C-10'],
         pill: { color: 'dep', text: '⚠ ABIERTO · liberación con desvío · recomendación: registrar el desvío en el control' }
       },
       { n: '09', label: 'Guardado', lane: 'sis', variant: 'sis2',
@@ -447,7 +447,7 @@ const PROCESSES = {
       { divider: 'CIRCUITO RMA — Devoluciones de clientes', type: 'loop' },
       { n: '13', label: 'RMA clientes', lane: 'cal', variant: 'cal',
         title: 'Circuito RMA para devoluciones de clientes',
-        desc: 'Circuito: (1) el cliente contacta directamente a Calidad; (2) Calidad decide si acepta <em>antes</em> del ingreso físico; (3) la orden de devolución reparte lo devuelto entre las entregas del cliente y solo ofrece los lotes entregados (DFT48); (4) primer control Q904 y análisis QA904; (5) la NC se habilita con el primer paso de la recepción (DFT60). <strong>[DECISIÓN 15/11/2026]</strong> El sistema no restringe la NC antes de la aprobación de Calidad y el control es por procedimiento (regla Q-01 reescrita). La operación «Reemplazar» de la orden de devolución queda como está implementada; no reponer al cliente se maneja por procedimiento.',
+        desc: 'Circuito: (1) el cliente contacta directamente a Calidad; (2) Calidad decide si acepta <em>antes</em> del ingreso físico; (3) la orden de devolución reparte lo devuelto entre las entregas del cliente y solo ofrece los lotes entregados (DFT48); (4) primer control Q904 y análisis QA904, que rechaza directo a CD/SCRAP sin preguntar y baja la etiqueta A4 de scrap (T03703); (5) la NC se habilita con el primer paso de la recepción (DFT60). <strong>[DECISIÓN 15/11/2026]</strong> El sistema no restringe la NC antes de la aprobación de Calidad y el control es por procedimiento (regla Q-01 reescrita). La operación «Reemplazar» de la orden de devolución queda como está implementada; no reponer al cliente se maneja por procedimiento.',
         tags: ['RQ-CAL-08', 'OCA · rma · rma_sale · rma_lot', 'DFT48', 'DFT60'],
         pill: { color: 'dep', text: '✔ DECISIÓN 15/11/2026 · la NC no espera a Calidad en el sistema: control por procedimiento (Q-01) · «Reemplazar» queda como está' }
       },
@@ -509,7 +509,7 @@ const PROCESSES = {
       },
       { n: '05', label: 'Decisión', lane: 'cal', variant: 'cal',
         title: 'Análisis QA901: tres opciones',
-        desc: 'El primer control no puede mandar a desecho: solo manda a análisis. El análisis QA901 decide: (1) liberar; (2) clasificar (<em>Rechazar Parcial</em>: scrap parcial + parte buena); (3) enviar todo a scrap. Historial vinculado al lote y a la OF.',
+        desc: 'El primer control no puede mandar a desecho: solo manda a análisis. El análisis QA901 decide: (1) liberar; (2) clasificar (<em>Rechazar Parcial</em>: scrap parcial + parte buena); (3) enviar todo a scrap (con <em>Rechazo directo a la ubicación de rechazo</em> en el tipo, va sin preguntar a la ubicación de rechazo y, si es scrap, baja la etiqueta A4). Historial vinculado al lote y a la OF.',
         tags: ['RQ-CAL-12', 'DFT44', 'prueba de usuario (T01520)']
       },
       { n: '06', label: 'Liberación desvío', lane: 'cal', variant: 'cal2',
@@ -545,12 +545,12 @@ const PROCESSES = {
     inputs: 'Producto rechazado o bloqueado por decisión de Calidad · decisión de Compras (rechazo de recepción)',
     outputs: 'Desecho a CD/SCRAP con valuación · declaración de PNC (reversible) · etiqueta A4 para molienda · comprobante de desecho · alerta con proveedor (IPP)',
     lanes: ['cal','pro','sis'],
-    intro: 'Aclaración de la sesión 2: el RQ-CAL-18 original (scrap de producción durante la orden) se eliminó de Calidad y se reasignó a Producción como RQ-PRO-14. Calidad solo interviene en el scrap posterior a la detección de Producto No Conforme. Todo desecho va a CD/SCRAP, la única ubicación de desecho, con uso «Pérdida de inventario» (DFT47). La etiqueta PNC A4 (DEV-CAL-01 · DFT12) es el componente compartido entre Producción y Calidad para habilitar molienda. [ABIERTO] Hay tres impresos de scrap: la etiqueta PNC (DFT12), la etiqueta A4 de scrap del rechazo parcial (DFT44) y el comprobante de desecho (DFT47). El IPP (Informe de Problemas con Proveedor, RQ-CAL-21) se apoya en la alerta de calidad, que ya lleva el proveedor y la disposición (DFT46, DFT47).',
+    intro: 'Aclaración de la sesión 2: el RQ-CAL-18 original (scrap de producción durante la orden) se eliminó de Calidad y se reasignó a Producción como RQ-PRO-14. Calidad solo interviene en el scrap posterior a la detección de Producto No Conforme. Todo desecho va a CD/SCRAP, la única ubicación de desecho, con uso «Pérdida de inventario» (DFT47). La etiqueta PNC A4 (DEV-CAL-01 · DFT12) es el componente compartido entre Producción y Calidad para habilitar molienda. [ABIERTO] Hay tres impresos de scrap: la etiqueta PNC (DFT12), la etiqueta A4 de scrap del rechazo parcial y del rechazo directo (DFT44) y el comprobante de desecho (DFT47). El IPP (Informe de Problemas con Proveedor, RQ-CAL-21) se apoya en la alerta de calidad, que ya lleva el proveedor y la disposición (DFT46, DFT47).',
     archNote: 'INPUTS — producto rechazado o bloqueado. OUTPUTS — desecho a CD/SCRAP con valuación (MF Contabilidad, Adm. y Finanzas v5.5) + etiqueta A4 + comprobante de desecho. DEV — DEV-CAL-01 · DFT12 (etiqueta PNC compartida) · DEV-CAL-02 · DFT12 (ref. cruzada DEV-PRO-02; declaración de PNC y su reversión, T02826). DFT — DFT44 (etiqueta A4 de scrap) · DFT47 (desecho desde la alerta y comprobante). GAP — RQ-CAL-21 (IPP): esperar política ABC de proveedores.',
     steps: [
       { n: '01', label: 'Envío a scrap', lane: 'cal', variant: 'cal',
         title: 'Desecho a CD/SCRAP con motivo y valuación',
-        desc: 'Todo desecho va a <em>CD/SCRAP</em>, con uso «Pérdida de inventario»: genera valuación y asiento. Calidad desecha desde la alerta (<em>Desechar rechazo</em>: cantidad, palet, motivo y observaciones), con Rechazar Parcial a scrap en el análisis o con el asistente de PNC, que desecha los componentes de la OF salvo los tildados como <em>Reutilizable</em> en cada línea y agrupa los desechos en una declaración de PNC (DEV-CAL-02 · DFT12). Movimiento con fecha, responsable, cantidad, motivo y documento de origen.',
+        desc: 'Todo desecho va a <em>CD/SCRAP</em>, con uso «Pérdida de inventario»: genera valuación y asiento. Calidad desecha desde la alerta (<em>Desechar rechazo</em>: cantidad, palet, motivo y observaciones), con Rechazar Parcial o el rechazo directo a scrap en el análisis o con el asistente de PNC, que desecha los componentes de la OF salvo los tildados como <em>Reutilizable</em> en cada línea y agrupa los desechos en una declaración de PNC (DEV-CAL-02 · DFT12). Movimiento con fecha, responsable, cantidad, motivo y documento de origen.',
         tags: ['RQ-CAL-16', 'DFT47', 'DFT44', 'valuación T02043', 'reutilizable por línea · T02826']
       },
       { n: '02', label: 'Etiqueta PNC A4', lane: 'sis', variant: 'sis',
@@ -561,8 +561,8 @@ const PROCESSES = {
       },
       { n: '03', label: 'Etiqueta desde QC', lane: 'cal', variant: 'cal2',
         title: 'Etiquetas desde el circuito de Calidad',
-        desc: 'Calidad declara el PNC desde <em>Calidad > Producto no conforme</em>, eligiendo la OF: es el mismo asistente y baja la etiqueta PNC. En el análisis, Rechazar Parcial a scrap baja la <em>etiqueta A4 de scrap</em> (producto, lote, cantidad, motivo, usuario y fecha), sin la leyenda de molienda, y la deja adjunta al control.',
-        tags: ['RQ-CAL-19', 'DEV-CAL-02 · DFT12', 'DFT44 · T01880'],
+        desc: 'Calidad declara el PNC desde <em>Calidad > Producto no conforme</em>, eligiendo la OF: es el mismo asistente y baja la etiqueta PNC. En el análisis, Rechazar Parcial a scrap y el rechazo total en los tipos con <em>Rechazo directo a la ubicación de rechazo</em> (T03703) bajan la <em>etiqueta A4 de scrap</em> (producto, lote, cantidad, motivo, usuario y fecha), sin la leyenda de molienda, y la deja adjunta al control.',
+        tags: ['RQ-CAL-19', 'DEV-CAL-02 · DFT12', 'DFT44 · T01880 · T03703'],
         pill: { color: 'dep', text: '⚠ ABIERTO · tres impresos de scrap (etiqueta PNC, etiqueta A4 de scrap, comprobante de desecho) · recomendación: mantener los tres' }
       },
       { n: '04', label: 'Comprobante de desecho', lane: 'sis', variant: 'sis2',
@@ -665,7 +665,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1UKdqWI6LP5W_OZYr8Jr01L7QNocztj48/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔬 GESTIÓN DE CALIDAD'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.5'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.5 · 17-nov-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1qVplRCBCAGnMfMmKnou0cbe8t7yVFbQG/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔬 GESTIÓN DE CALIDAD'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.6'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.6 · 17-nov-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
