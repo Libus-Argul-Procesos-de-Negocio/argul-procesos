@@ -326,7 +326,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · GESTIÓN DE CALIDAD · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.7 · alineado con MF Calidad v5.7</footer>
+<footer>ODOO 17 ENTERPRISE · GESTIÓN DE CALIDAD · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.8 · alineado con MF Calidad v5.8</footer>
 
 <script>
 /* ================================================================= */
@@ -430,7 +430,7 @@ const PROCESSES = {
       { divider: 'RECHAZO DE RECEPCIÓN — CD/905 y decisión de Compras', type: 'warn' },
       { n: '10', label: 'Rechazo a CD/905', lane: 'cal', variant: 'cal',
         title: 'Rechazo del análisis a CD/905 con alerta de calidad',
-        desc: 'El rechazo del análisis QA902 va a <em>CD/905</em>, el depósito del rechazo a decidir por Compras, con <em>Validar y crear alerta</em>. La alerta de calidad es el documento del rechazo: cantidad, lote, palets, proveedor y motivo. Estado de la disposición: <em>A decidir por Compras</em>.',
+        desc: 'El rechazo del análisis QA902 va a <em>CD/905</em>, el depósito del rechazo a decidir por Compras, con <em>Validar y crear alerta</em>. La alerta de calidad es el documento del rechazo: cantidad, lote, palets, proveedor y motivo. Si el material tiene propietario, es de terceros y se devuelve al dueño (paso 12). Estado de la disposición: <em>A decidir por Compras</em>.',
         tags: ['RQ-CAL-06', 'RQ-CAL-21', 'DFT47']
       },
       { n: '11', label: 'Decisión de Compras', lane: 'com', variant: 'com',
@@ -441,8 +441,8 @@ const PROCESSES = {
       },
       { n: '12', label: 'Ejecución de Calidad', lane: 'cal', variant: 'cal2',
         title: 'Desecho con comprobante y orden de devolución a proveedor',
-        desc: 'Calidad ejecuta en forma parcial <em>Desechar rechazo</em> (cantidad, palet, motivo y observaciones; a CD/SCRAP con valuación y comprobante de desecho) y <em>Devolver al proveedor</em> (orden de devolución a proveedor en borrador, repartida por recepciones). Cuando no queda nada por ejecutar, la disposición pasa a <em>Resuelto</em>.',
-        tags: ['RQ-CAL-06', 'RQ-CAL-16', 'DFT47', 'DFT48']
+        desc: 'Calidad ejecuta en forma parcial <em>Desechar rechazo</em> (cantidad, palet, motivo y observaciones; a CD/SCRAP con valuación y comprobante de desecho) y <em>Devolver al proveedor</em> (orden de devolución a proveedor en borrador, repartida por recepciones, que toma solo stock propio). El rechazo de material de terceros se devuelve al propietario con una orden de devolución a proveedor marcada <em>Material de terceros</em>, sin valuación ni nota de crédito. Cuando no queda nada por ejecutar, la disposición pasa a <em>Resuelto</em>.',
+        tags: ['RQ-CAL-06', 'RQ-CAL-16', 'DFT47', 'DFT48', 'material de terceros · T03759']
       },
       { divider: 'CIRCUITO RMA — Devoluciones de clientes', type: 'loop' },
       { n: '13', label: 'RMA clientes', lane: 'cal', variant: 'cal',
@@ -665,7 +665,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1bQhIfw9eAn4kmO98cIln7eLQoLFeFsXp/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔬 GESTIÓN DE CALIDAD'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.7'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.7 · 01-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1BYON021sM7Uv1WFq8mreKheigln_hfT6/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔬 GESTIÓN DE CALIDAD'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.8'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.8 · 02-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -694,7 +694,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 4 procesos del área de Gestión de Calidad. <strong>Natalia Cascardo</strong> es la Key User. Calidad es un área cross de soporte a todas las demás áreas. Controla recepción y producción con los módulos de calidad de Odoo 17 Enterprise y desarrollos propios (<strong>libus_calidad</strong>, <strong>quality_alert_disposition</strong>, <strong>quality_operator_pin</strong>), en dos instancias: primer control y análisis. El circuito RMA se gestiona con <strong>OCA/rma</strong> (17.0) y la orden de devolución del DFT48. Alineado con el MF Calidad v5.7 (20261201_Sistemas_Calidad_MF_v5_7). Los procesos de Producción se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 4 procesos del área de Gestión de Calidad. <strong>Natalia Cascardo</strong> es la Key User. Calidad es un área cross de soporte a todas las demás áreas. Controla recepción y producción con los módulos de calidad de Odoo 17 Enterprise y desarrollos propios (<strong>libus_calidad</strong>, <strong>quality_alert_disposition</strong>, <strong>quality_operator_pin</strong>), en dos instancias: primer control y análisis. El circuito RMA se gestiona con <strong>OCA/rma</strong> (17.0) y la orden de devolución del DFT48. Alineado con el MF Calidad v5.8 (20261202_Sistemas_Calidad_MF_v5_8). Los procesos de Producción se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
