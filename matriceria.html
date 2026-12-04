@@ -420,7 +420,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · MATRICERÍA · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.3 · alineado con MF Matricería v4.3</footer>
+<footer>ODOO 17 ENTERPRISE · MATRICERÍA · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.4 · alineado con MF Matricería v4.4</footer>
 
 <script>
 /* ================================================================= */
@@ -438,7 +438,7 @@ const LANES = {
 };
 
 /* ================================================================= */
-/* PROCESS DEFINITIONS — MF Matricería v4.3 (15-nov-2026)            */
+/* PROCESS DEFINITIONS — MF Matricería v4.4 (15-nov-2026)            */
 /* ================================================================= */
 
 const PROCESSES = {
@@ -560,13 +560,13 @@ p2: {
     },
     { n: '03', label: 'Necesidades por origen', lane: 'plan', variant: 'plan2',
       title: 'Trazabilidad al molde origen',
-      desc: 'Cada necesidad generada conserva el <em>origin</em> al molde P321. Navegación bidireccional con <em>purchase_origin_link</em> (OCA). Horizonte largo (<em>mrp_warehouse_calendar</em> OCA para precisión).',
-      tags: ['RQ-MAT-19', 'origin=P321', 'purchase_origin_link']
+      desc: 'Cada necesidad abastecida desde Inventario MRP conserva como <em>origin</em> la OF que la genera (por ejemplo, <em>MRP: MT/MO/00010</em>), no el código del molde; sin origen, <em>MRP: usuario</em> (T03764). El botón <em>Origen</em> de Inventario MRP muestra la demanda y el suministro del día con su <em>OF de origen</em>. Navegación bidireccional con <em>purchase_origin_link</em> (OCA). Horizonte largo (<em>mrp_warehouse_calendar</em> OCA para precisión).',
+      tags: ['RQ-MAT-19', 'origin=MRP: OF del molde', 'botón Origen (T03764)', 'purchase_origin_link']
     },
     { divider: 'CIRCUITO DE COMPRAS — las necesidades pasan al área de Compras' },
     { n: '04', label: 'Purchase Requests', lane: 'com', variant: 'com2',
       title: 'PRs generadas automáticamente',
-      desc: 'Por cada material, <em>purchase_request</em> (OCA, ForgeFlow) genera una Purchase Request. Se confirma en sesión 2: genera solicitudes, NO órdenes de compra directas. La línea lleva el <em>molde</em> y propone su cuenta analítica; al pasar a la OC, el molde pasa a la línea (T01606).',
+      desc: 'Por cada material, <em>purchase_request</em> (OCA, ForgeFlow) genera una Purchase Request. Se confirma en sesión 2: genera solicitudes, NO órdenes de compra directas. La línea lleva el <em>molde</em> y propone su cuenta analítica; al pasar a la OC, el molde pasa a la línea (T01606). El origen de la solicitud es la OF de origen (<em>MRP: MT/MO/…</em>, T03764).',
       tags: ['RQ-MAT-22', 'purchase_request (OCA)', 'DEV-PRO-05 · DFT07'],
       pill: { color: 'com', text: '⚡ PR creadas automáticamente desde procurement' }
     },
@@ -1071,8 +1071,8 @@ function el(tag, attrs={}, ...children){
 /* ROUTE BAR                                                          */
 /* ================================================================= */
 
-const MF_URL='https://drive.google.com/file/d/122APBXL2z2u98HZbacUZXzlD53qUlqei/view';
-function renderRouteBar(route){const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔧 MATRICERÍA'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.3'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.3 · 15-nov-2026'));}
+const MF_URL='https://drive.google.com/file/d/19RlrgKgKf-SQl6KnVekG17f_jpIJ7hVQ/view';
+function renderRouteBar(route){const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔧 MATRICERÍA'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.4'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.4 · 04-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -1102,7 +1102,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 7 procesos del área de Matricería según el MF v4.3 (20261115_Sistemas_Matriceria_MF_v4_3), todos con diagrama de flujo propio. El macro-flujo va de P-MAT-1 a P-MAT-4 y sigue en el <strong>Maestro de Moldes</strong> (P-MAT-7), donde el molde terminado se habilita para Producción. P-MAT-5 es el bucle de reprocesos y P-MAT-6 (Costeo Analítico) y P-MAT-7 son <strong>transversales</strong>. Los reportes transversales (sección 11 del MF, RQ-MAT-55 a 59) no tienen diagrama. Hacé click en cualquier tarjeta para ver el flujo detallado de swimlanes. <a href="'+MF_URL+'" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ver Modelo Funcional v4.3</a>'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 7 procesos del área de Matricería según el MF v4.4 (20261204_Sistemas_Matriceria_MF_v4_4), todos con diagrama de flujo propio. El macro-flujo va de P-MAT-1 a P-MAT-4 y sigue en el <strong>Maestro de Moldes</strong> (P-MAT-7), donde el molde terminado se habilita para Producción. P-MAT-5 es el bucle de reprocesos y P-MAT-6 (Costeo Analítico) y P-MAT-7 son <strong>transversales</strong>. Los reportes transversales (sección 11 del MF, RQ-MAT-55 a 59) no tienen diagrama. Hacé click en cualquier tarjeta para ver el flujo detallado de swimlanes. <a href="'+MF_URL+'" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ver Modelo Funcional v4.4</a>'
   }));
 
   const overviewWrap = el('div',{class:'overview-wrap'});
