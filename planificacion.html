@@ -345,7 +345,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · PLANIFICACIÓN Y ABASTECIMIENTO · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.4 · alineado con MF Planificación v4.4</footer>
+<footer>ODOO 17 ENTERPRISE · PLANIFICACIÓN Y ABASTECIMIENTO · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.5 · alineado con MF Planificación v4.5</footer>
 
 <script>
 /* ================================================================= */
@@ -537,8 +537,8 @@ const PROCESSES = {
       },
       { n: '05', label: 'Revisión del MRP', lane: 'plan', variant: 'plan',
         title: 'Revisión del Inventario MRP y liberación de órdenes planificadas',
-        desc: 'Planificación revisa el Inventario MRP por producto y área: lanzamiento real, días de atraso y llegada si se pide hoy, con el filtro «Lanzamiento atrasado» (DFT38). Libera las órdenes planificadas como OF o solicitudes de compra (COM-CFG-21); el botón «RfQ» abre la solicitud de compra cuando la fila viene de una. Los botones del MRP se abren sin el permiso de Ajustes (T02041). Desde la línea, el «Pronosticado simple» muestra los movimientos y los saldos (DFT39). La OF liberada desde el MRP se cuenta una sola vez (DFT38).',
-        tags: ['RQ-PLA-10', 'DFT38', 'DFT39', 'ref. RQ-PLA-25 y RQ-PLA-26']
+        desc: 'Planificación revisa el Inventario MRP por producto y área: lanzamiento real, días de atraso y llegada si se pide hoy, con el filtro «Lanzamiento atrasado» (DFT38). Libera las órdenes planificadas como OF o solicitudes de compra (COM-CFG-21); el botón «RfQ» abre la solicitud de compra cuando la fila viene de una. Los botones del MRP se abren sin el permiso de Ajustes (T02041). Desde la línea, el «Pronosticado simple» muestra los movimientos y los saldos (DFT39). La OF liberada desde el MRP se cuenta una sola vez (DFT38). Lo liberado lleva como origen «MRP: » y la OF que generó la necesidad. El botón «Origen» de la línea abre los movimientos del MRP de ese producto, área y día, con su OF de origen, visible solo con permiso de lectura de OF (T03764).',
+        tags: ['RQ-PLA-10', 'DFT38', 'DFT39', 'ref. RQ-PLA-25 y RQ-PLA-26', 'origen de la OF · T03764']
       },
       { n: '06', label: 'Borrador vs. firme', lane: 'plan', variant: 'plan',
         title: 'Plan maestro en borrador vs. órdenes confirmadas en firme',
@@ -881,7 +881,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/10AofRa6NYW2W5C981JFbUKEoviFqv7yD/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'📊 PLANIFICACIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.4'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.4 · 15-nov-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/197QIvLUonbLXkMTHBprO5gNIca7Gyesj/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'📊 PLANIFICACIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.5'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.5 · 04-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
