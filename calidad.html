@@ -326,7 +326,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · GESTIÓN DE CALIDAD · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.9 · alineado con MF Calidad v5.9</footer>
+<footer>ODOO 17 ENTERPRISE · GESTIÓN DE CALIDAD · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.10 · alineado con MF Calidad v5.10</footer>
 
 <script>
 /* ================================================================= */
@@ -393,8 +393,8 @@ const PROCESSES = {
       },
       { n: '04', label: 'Control por palet o lote', lane: 'cal', variant: 'cal',
         title: 'Control por palet o por lote del proveedor',
-        desc: 'El modo se configura con herencia producto > categoría > tipo de operación (por defecto, Palet). En el modo <em>Lote</em>, un traslado de calidad junta todos los palets del lote con un solo control por punto: aprobar libera todos y rechazar manda el lote entero. Configuración de referencia: Q902 por lote (sesión 2). «Rechazo por» define si se rechaza el lote completo o solo el contenedor. Con el muestreo por cajas y Ac 0 / Re 1, una caja defectuosa rechaza el palet o, en el modo Lote, el lote entero.',
-        tags: ['RQ-CAL-03', 'DFT44', 'corte por lote en sds_wms · DFT51', 'Ac 0 en cajas · T02825'],
+        desc: 'El modo se configura con herencia producto > categoría > tipo de operación (por defecto, Palet). En el modo <em>Lote</em>, un traslado de calidad junta todos los palets del lote con un solo control por punto: aprobar libera todos y rechazar manda el lote entero. El control muestra los <em>Palets del lote</em> y la <em>Cantidad del lote</em> (la que toma el muestreo), no solo el primer palet; <em>Rechazar Parcial</em> sigue saliendo del palet elegido. Configuración de referencia: Q902 por lote (sesión 2). «Rechazo por» define si se rechaza el lote completo o solo el contenedor. Con el muestreo por cajas y Ac 0 / Re 1, una caja defectuosa rechaza el palet o, en el modo Lote, el lote entero.',
+        tags: ['RQ-CAL-03', 'DFT44', 'corte por lote en sds_wms · DFT51', 'Ac 0 en cajas · T02825', 'palets y cantidad del lote · T03904'],
         pill: { color: 'dep', text: '⚠ ABIERTO · los palets de un mismo lote del proveedor se reciben con el mismo lote' }
       },
       { n: '05', label: 'Muestreo por norma', lane: 'sis', variant: 'sis2',
@@ -665,7 +665,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1mrj0cmuFNDKpsaTd-qClxOKNdBP9tic9/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔬 GESTIÓN DE CALIDAD'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.9'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.9 · 06-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1QuCUr8x89jk7epykU-yiLDyfX8Ibfl3t/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔬 GESTIÓN DE CALIDAD'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.10'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.10 · 06-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -694,7 +694,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 4 procesos del área de Gestión de Calidad. <strong>Natalia Cascardo</strong> es la Key User. Calidad es un área cross de soporte a todas las demás áreas. Controla recepción y producción con los módulos de calidad de Odoo 17 Enterprise y desarrollos propios (<strong>libus_calidad</strong>, <strong>quality_alert_disposition</strong>, <strong>quality_operator_pin</strong>), en dos instancias: primer control y análisis. El circuito RMA se gestiona con <strong>OCA/rma</strong> (17.0) y la orden de devolución del DFT48. Alineado con el MF Calidad v5.9 (20261206_Sistemas_Calidad_MF_v5_9). Los procesos de Producción se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 4 procesos del área de Gestión de Calidad. <strong>Natalia Cascardo</strong> es la Key User. Calidad es un área cross de soporte a todas las demás áreas. Controla recepción y producción con los módulos de calidad de Odoo 17 Enterprise y desarrollos propios (<strong>libus_calidad</strong>, <strong>quality_alert_disposition</strong>, <strong>quality_operator_pin</strong>), en dos instancias: primer control y análisis. El circuito RMA se gestiona con <strong>OCA/rma</strong> (17.0) y la orden de devolución del DFT48. Alineado con el MF Calidad v5.10 (20261206_Sistemas_Calidad_MF_v5_10). Los procesos de Producción se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
