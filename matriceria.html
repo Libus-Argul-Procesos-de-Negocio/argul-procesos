@@ -420,7 +420,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · MATRICERÍA · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.5 · alineado con MF Matricería v4.5</footer>
+<footer>ODOO 17 ENTERPRISE · MATRICERÍA · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.6 · alineado con MF Matricería v4.6</footer>
 
 <script>
 /* ================================================================= */
@@ -438,7 +438,7 @@ const LANES = {
 };
 
 /* ================================================================= */
-/* PROCESS DEFINITIONS — MF Matricería v4.5 (15-nov-2026)            */
+/* PROCESS DEFINITIONS — MF Matricería v4.6 (15-nov-2026)            */
 /* ================================================================= */
 
 const PROCESSES = {
@@ -577,7 +577,7 @@ p2: {
     },
     { n: '06', label: 'Conversión a POs', lane: 'com', variant: 'com',
       title: 'Generación de POs al proveedor',
-      desc: 'Compras convierte PRs en Purchase Orders. La línea de OC lleva <em>Molde</em> y <em>Versión del molde</em> y propone el 100 % en la cuenta analítica del molde. Servicios y consumibles se imputan en la compra; los <strong>almacenables no</strong>: su costo llega al consumirse en la OF del molde. Consolidación de solicitudes en una OC con <em>purchase_mrp_distribution</em> (OCA). El origen de la OC suma los números de las solicitudes (por ejemplo, <em>MRP: MT/MO/00010, PR00518</em>) y cada línea conserva el número de línea de la solicitud; si se consolidan, queda el de la primera (T03949).',
+      desc: 'Compras convierte PRs en Purchase Orders. La línea de OC lleva <em>Molde</em> y <em>Versión del molde</em> y suma la cuenta analítica del molde al 100 % en el plan «Moldes», sin perder las de otros planes (por ejemplo, «Matricería» de un modelo de distribución; T03951). Servicios y consumibles se imputan en la compra; los <strong>almacenables no</strong>: su costo llega al consumirse en la OF del molde. Consolidación de solicitudes en una OC con <em>purchase_mrp_distribution</em> (OCA). El origen de la OC suma los números de las solicitudes (por ejemplo, <em>MRP: MT/MO/00010, PR00518</em>) y cada línea conserva el número de línea de la solicitud; si se consolidan, queda el de la primera (T03949).',
       tags: ['RQ-MAT-24', 'RQ-MAT-26', 'DEV-PRO-05 · DFT07', 'purchase_mrp_distribution', 'origen con solicitud (T03949)']
     },
     { divider: 'PLAZO DE ESPERA — 15 a 20 días según lead time del proveedor', type: 'phys' },
@@ -703,7 +703,7 @@ p3: {
     },
     { n: '12b', label: '', lane: 'cont', variant: 'cont',
       title: 'Línea analítica al molde P321',
-      desc: 'Se genera línea en la cuenta analítica del molde por el costo del servicio subcontratado, con su importe en USD (T01874). La imputación la hace el desarrollo (no usa <em>mrp_account_analytic</em>). Visible en tiempo real durante 6-8 meses de fabricación.',
+      desc: 'Se genera línea en la cuenta analítica del molde por el costo del servicio subcontratado, con su importe en USD (T01874). El centro de beneficio del modelo de distribución, como «Matricería», recibe también su línea (T03951). La imputación la hace el desarrollo (no usa <em>mrp_account_analytic</em>). Visible en tiempo real durante 6-8 meses de fabricación.',
       tags: ['RQ-MAT-50,51', 'DEV-PRO-05 · DFT07', 'cta. del molde'],
       pill: { color: 'cont', text: '⚡ analytic line generada en tiempo real' },
       groupWith: '12'
@@ -923,12 +923,12 @@ p6: {
     { divider: 'IMPUTACIÓN — compras y consumos van a la cuenta del molde' },
     { n: '02', label: 'Compras con molde', lane: 'com', variant: 'com',
       title: 'Solicitud y OC con molde',
-      desc: 'La solicitud y la línea de OC llevan el molde y proponen el 100 % en su cuenta analítica (P-MAT-2). Servicios y consumibles se imputan en la compra; los almacenables no (T01606).',
+      desc: 'La solicitud y la línea de OC llevan el molde y proponen el 100 % en su cuenta analítica (P-MAT-2). En la OC, la cuenta del molde se suma a las de los demás planes, como «Matricería» de un modelo de distribución, y se reemplaza si se cambia el molde (T03951). Servicios y consumibles se imputan en la compra; los almacenables no, y conservan el centro de beneficio (T01606, T03951).',
       tags: ['RQ-MAT-22', 'RQ-MAT-24', 'RQ-MAT-50', 'DEV-PRO-05 · DFT07']
     },
     { n: '03', label: 'Consumo en la OF', lane: 'mat', variant: 'mat2',
       title: 'La OF del molde imputa consumos',
-      desc: 'La OF que fabrica el molde imputa sus consumos a la cuenta del molde: así llega el costo de los almacenables (P-MAT-4).',
+      desc: 'La OF que fabrica el molde imputa sus consumos a la cuenta del molde: así llega el costo de los almacenables (P-MAT-4). La cuenta del molde se suma a la de la LdM o del modelo de distribución (T03951).',
       tags: ['RQ-MAT-50', 'RQ-MAT-52', 'DEV-PRO-05 · DFT07'],
       pill: { color: 'sub', text: '[ABIERTO] Fabricación del molde: Odoo o DonPC (MF 12.1)' }
     },
@@ -1071,8 +1071,8 @@ function el(tag, attrs={}, ...children){
 /* ROUTE BAR                                                          */
 /* ================================================================= */
 
-const MF_URL='https://drive.google.com/file/d/1bpxqFUsfSm1zjPHtdUAokML2669JD9Xv/view';
-function renderRouteBar(route){const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔧 MATRICERÍA'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.5'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.5 · 08-dic-2026'));}
+const MF_URL='https://drive.google.com/file/d/1FeBvlfFvg6HYANbsEoW0c_fIKrupmcss/view';
+function renderRouteBar(route){const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔧 MATRICERÍA'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.6'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.6 · 09-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -1102,7 +1102,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 7 procesos del área de Matricería según el MF v4.5 (20261208_Sistemas_Matriceria_MF_v4_5), todos con diagrama de flujo propio. El macro-flujo va de P-MAT-1 a P-MAT-4 y sigue en el <strong>Maestro de Moldes</strong> (P-MAT-7), donde el molde terminado se habilita para Producción. P-MAT-5 es el bucle de reprocesos y P-MAT-6 (Costeo Analítico) y P-MAT-7 son <strong>transversales</strong>. Los reportes transversales (sección 11 del MF, RQ-MAT-55 a 59) no tienen diagrama. Hacé click en cualquier tarjeta para ver el flujo detallado de swimlanes. <a href="'+MF_URL+'" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ver Modelo Funcional v4.5</a>'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 7 procesos del área de Matricería según el MF v4.6 (20261209_Sistemas_Matriceria_MF_v4_6), todos con diagrama de flujo propio. El macro-flujo va de P-MAT-1 a P-MAT-4 y sigue en el <strong>Maestro de Moldes</strong> (P-MAT-7), donde el molde terminado se habilita para Producción. P-MAT-5 es el bucle de reprocesos y P-MAT-6 (Costeo Analítico) y P-MAT-7 son <strong>transversales</strong>. Los reportes transversales (sección 11 del MF, RQ-MAT-55 a 59) no tienen diagrama. Hacé click en cualquier tarjeta para ver el flujo detallado de swimlanes. <a href="'+MF_URL+'" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ver Modelo Funcional v4.6</a>'
   }));
 
   const overviewWrap = el('div',{class:'overview-wrap'});
