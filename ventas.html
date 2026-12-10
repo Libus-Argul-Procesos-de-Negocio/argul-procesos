@@ -400,7 +400,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · VENTAS · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v3.6 · alineado con MF Ventas v3.6</footer>
+<footer>ODOO 17 ENTERPRISE · VENTAS · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v3.7 · alineado con MF Ventas v3.7</footer>
 
 <script>
 /* ================================================================= */
@@ -494,8 +494,8 @@ const PROCESSES = {
       },
       { n: '11', label: 'Remito y factura', lane: 'adm', variant: 'adm2',
         title: 'Datos de Argul en remito y factura',
-        desc: 'Factura y remito salen con el SKU y la descripción de Argul; del cliente sólo su código de producto («SKU - código del cliente») y su orden de compra. Factura: lote, número de proveedor, alícuota de percepciones y número de remito. Remito: cajas, bultos, peso neto, «Entregado en» y formato «Remito A4». Opción por compañía: remito sobre el formulario preimpreso A4 (CAI y punto de venta 0001 impresos), una hoja por número del talonario y corrimiento en mm. No imprime sin talonario, con más de 11 renglones por remito o sin un número para cada hoja (T03677). Ese remito no muestra el aviso de código vencido ([ABIERTO], ver MF 7.1). Si el código del cliente está vencido se usa el último y el pedido, el remito y la factura lo avisan. Los remitos de tipos que facturan por entregas quedan «A facturar» (DFT60).',
-        tags: ['RQ-VTA-34', 'RQ-VTA-35', 'DFT34', 'DFT60', 'sale_stock_document_customer_info', 'T03677'],
+        desc: 'Factura y remito salen con el SKU y la descripción de Argul; del cliente sólo su código de producto («SKU - código del cliente») y su orden de compra. Factura: lote, número de proveedor, alícuota de percepciones y número de remito. Remito: cajas, bultos, peso neto, «Entregado en» y formato «Remito A4». Opción por compañía: remito sobre el formulario preimpreso A4 (CAI, punto de venta 0001 y número impresos): el sistema imprime el logo, los títulos de la tabla y los datos, y el número queda sólo en el «Control» del pie (T03931). Una hoja por número del talonario y corrimiento en mm. No imprime sin talonario, con más de 11 renglones por remito o sin un número para cada hoja (T03677). Ese remito no muestra el aviso de código vencido ([ABIERTO], ver MF 7.1). Si el código del cliente está vencido se usa el último y el pedido, el remito y la factura lo avisan. Los remitos de tipos que facturan por entregas quedan «A facturar» (DFT60).',
+        tags: ['RQ-VTA-34', 'RQ-VTA-35', 'DFT34', 'DFT60', 'sale_stock_document_customer_info', 'T03677', 'T03931'],
         pill: { color: 'dep', text: '✔ DECISIÓN 15/11/2026 · el DFT34 se cubre con RQ-VTA-34 y RQ-VTA-35' }
       },
       { n: '12', label: 'Cancelar remanentes', lane: 'plan', variant: 'plan2',
@@ -764,7 +764,7 @@ function el(tag, attrs={}, ...children){
 /* ROUTE BAR                                                          */
 /* ================================================================= */
 
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/13ynyT6tZ2zzX4NAHwSFnJIpgqP-W8llD/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🛒 VENTAS'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v3.6'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v3.6 · 01-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1cDPOi6Q5UctneZMjK53AOnp9YoEiPGhX/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🛒 VENTAS'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v3.7'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v3.7 · 10-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -794,12 +794,12 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 5 procesos del área de Ventas, según el MF Ventas v3.6 (20261201_Sistemas_Ventas_MF_v3_6). El proceso principal (<strong>P-VTA-1</strong>) cubre el ciclo completo del pedido, con el fechado, los bloqueos con motivo y «Crear entrega», incluyendo devoluciones y RMA; la gestión de precios (<strong>P-VTA-6</strong>) controla vigencia, alerta por línea, frenos y repreciado; el proceso de interfaz (<strong>P-VTA-2</strong>) conecta con Planificación/MRP; las ventas especiales (<strong>P-VTA-3</strong>) cubren circuitos atípicos; y la gestión comercial (<strong>P-VTA-4</strong>) abarca maestros y equipo de ventas. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 5 procesos del área de Ventas, según el MF Ventas v3.7 (20261210_Sistemas_Ventas_MF_v3_7). El proceso principal (<strong>P-VTA-1</strong>) cubre el ciclo completo del pedido, con el fechado, los bloqueos con motivo y «Crear entrega», incluyendo devoluciones y RMA; la gestión de precios (<strong>P-VTA-6</strong>) controla vigencia, alerta por línea, frenos y repreciado; el proceso de interfaz (<strong>P-VTA-2</strong>) conecta con Planificación/MRP; las ventas especiales (<strong>P-VTA-3</strong>) cubren circuitos atípicos; y la gestión comercial (<strong>P-VTA-4</strong>) abarca maestros y equipo de ventas. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
     class:'arch-note',
-    html:'<strong>⬢ HANDSHAKE CON PLANIFICACIÓN —</strong> La carga del Pedido de Venta en el sistema la realiza el equipo de <strong>Planificación / Customer Service</strong> (Victoria Gini, Brian, Gastón), no el equipo comercial. El equipo de Ventas (Ernesto, Mariana, Marcelo, Lisandro) gestiona la relación con el cliente: negociación, pricing, seguimiento. Esta separación está alineada con el MF Ventas v3.6 (20261201_Sistemas_Ventas_MF_v3_6) y el MF Planificación v4.4 (RQ-PLA-01).'
+    html:'<strong>⬢ HANDSHAKE CON PLANIFICACIÓN —</strong> La carga del Pedido de Venta en el sistema la realiza el equipo de <strong>Planificación / Customer Service</strong> (Victoria Gini, Brian, Gastón), no el equipo comercial. El equipo de Ventas (Ernesto, Mariana, Marcelo, Lisandro) gestiona la relación con el cliente: negociación, pricing, seguimiento. Esta separación está alineada con el MF Ventas v3.7 (20261210_Sistemas_Ventas_MF_v3_7) y el MF Planificación v4.4 (RQ-PLA-01).'
   }));
 
   const overviewWrap = el('div',{class:'overview-wrap'});
