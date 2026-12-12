@@ -420,7 +420,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · MATRICERÍA · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.6 · alineado con MF Matricería v4.6</footer>
+<footer>ODOO 17 ENTERPRISE · MATRICERÍA · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.7 · alineado con MF Matricería v4.7</footer>
 
 <script>
 /* ================================================================= */
@@ -438,7 +438,7 @@ const LANES = {
 };
 
 /* ================================================================= */
-/* PROCESS DEFINITIONS — MF Matricería v4.6 (15-nov-2026)            */
+/* PROCESS DEFINITIONS — MF Matricería v4.7 (15-nov-2026)            */
 /* ================================================================= */
 
 const PROCESSES = {
@@ -583,8 +583,8 @@ p2: {
     { divider: 'PLAZO DE ESPERA — 15 a 20 días según lead time del proveedor', type: 'phys' },
     { n: '07', label: 'Seguimiento PO', lane: 'com', variant: 'com2',
       title: 'Monitoreo de entregas',
-      desc: 'Compras monitorea POs pendientes. Forecast nativo por producto (analizar durante pruebas). Desde la ficha del molde, botones <em>Compras</em> y <em>Solicitudes</em>.',
-      tags: ['RQ-MAT-25', 'RQ-MAT-56', 'DEV-MAT-01 · DFT07', 'forecast']
+      desc: 'Compras y Matricería monitorean lo pendiente de recibir por molde. Desde la ficha del molde, el botón <em>Compras</em> abre las líneas de OC del molde con pedida, recibida y <em>Pendiente de recibir</em>, con ese filtro activo y búsqueda por molde (T03958). Botón <em>Solicitudes</em> para las solicitudes. Forecast nativo por producto (analizar durante pruebas).',
+      tags: ['RQ-MAT-25', 'RQ-MAT-56', 'DEV-MAT-01 · DFT07', 'pendiente de recibir (T03958)', 'forecast']
     },
     { n: '08', label: 'Recepción física', lane: 'inv', variant: 'inv',
       title: 'Ingreso de materiales al depósito',
@@ -1071,8 +1071,8 @@ function el(tag, attrs={}, ...children){
 /* ROUTE BAR                                                          */
 /* ================================================================= */
 
-const MF_URL='https://drive.google.com/file/d/1FeBvlfFvg6HYANbsEoW0c_fIKrupmcss/view';
-function renderRouteBar(route){const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔧 MATRICERÍA'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.6'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.6 · 09-dic-2026'));}
+const MF_URL='https://drive.google.com/file/d/1BFXvDQ8ErLErHC-UlHPDT5Ocx0zrKhK2/view';
+function renderRouteBar(route){const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔧 MATRICERÍA'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.7'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.7 · 12-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -1102,7 +1102,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 7 procesos del área de Matricería según el MF v4.6 (20261209_Sistemas_Matriceria_MF_v4_6), todos con diagrama de flujo propio. El macro-flujo va de P-MAT-1 a P-MAT-4 y sigue en el <strong>Maestro de Moldes</strong> (P-MAT-7), donde el molde terminado se habilita para Producción. P-MAT-5 es el bucle de reprocesos y P-MAT-6 (Costeo Analítico) y P-MAT-7 son <strong>transversales</strong>. Los reportes transversales (sección 11 del MF, RQ-MAT-55 a 59) no tienen diagrama. Hacé click en cualquier tarjeta para ver el flujo detallado de swimlanes. <a href="'+MF_URL+'" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ver Modelo Funcional v4.6</a>'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 7 procesos del área de Matricería según el MF v4.7 (20261212_Sistemas_Matriceria_MF_v4_7), todos con diagrama de flujo propio. El macro-flujo va de P-MAT-1 a P-MAT-4 y sigue en el <strong>Maestro de Moldes</strong> (P-MAT-7), donde el molde terminado se habilita para Producción. P-MAT-5 es el bucle de reprocesos y P-MAT-6 (Costeo Analítico) y P-MAT-7 son <strong>transversales</strong>. Los reportes transversales (sección 11 del MF, RQ-MAT-55 a 59) no tienen diagrama. Hacé click en cualquier tarjeta para ver el flujo detallado de swimlanes. <a href="'+MF_URL+'" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ver Modelo Funcional v4.7</a>'
   }));
 
   const overviewWrap = el('div',{class:'overview-wrap'});
