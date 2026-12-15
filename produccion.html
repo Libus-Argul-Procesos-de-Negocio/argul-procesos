@@ -318,7 +318,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.9 · alineado con MF Producción v5.9</footer>
+<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.10 · alineado con MF Producción v5.10</footer>
 
 <script>
 /* ================================================================= */
@@ -548,7 +548,7 @@ const PROCESSES = {
     outputs: 'Rollo de etiquetas de caja con QR, DataMatrix y código de cliente · rótulo de 150 x 100 mm',
     lanes: ['pla','pro','sis'],
     intro: 'El diseño del rótulo ya fue desarrollado para Libus. Para Argul la etiqueta de caja pasa a 10 x 15 cm, con QR, DataMatrix para la cámara (DEV-PRO-03 · DFT10) y el código de cliente automático (DEV-PRO-01 · DFT09). La tabla de códigos es la del OCA <em>product_supplierinfo_for_customer</em>, con el campo Destino: DEV-PLA-01 no se desarrolló. La impresión directa en impresoras de red (DFT59) evita descargar el archivo.',
-    archNote: 'INPUTS — mrp.production confirmada · cliente del pedido de venta · tabla de códigos de cliente con Destino (OCA product_supplierinfo_for_customer). OUTPUTS — etiquetas de caja con QR, DataMatrix y código de cliente · rótulo de 150 x 100 mm. DEV — DEV-PRO-01 · DFT09 (código de cliente) · DEV-PRO-03 · DFT10 (etiqueta con DataMatrix) · DFT59 (impresión directa, módulo transversal report_direct_print). [ABIERTO] — quién mantiene la tabla de códigos · rótulo de 150 x 100 aparte · prueba física con la Zebra y seguridad de los puertos. REFERENCIAS — MF Planificación v4.4 (RQ-PLA-04) · funcionalidad Libus existente.',
+    archNote: 'INPUTS — mrp.production confirmada · cliente del pedido de venta · tabla de códigos de cliente con Destino (OCA product_supplierinfo_for_customer). OUTPUTS — etiquetas de caja con QR, DataMatrix y código de cliente · rótulo de 150 x 100 mm. DEV — DEV-PRO-01 · DFT09 (código de cliente) · DEV-PRO-03 · DFT10 (etiqueta con DataMatrix) · DFT59 (impresión directa, módulo transversal report_direct_print). [ABIERTO] — quién mantiene la tabla de códigos · rótulo de 150 x 100 aparte · prueba física con la Zebra y seguridad de los puertos · qué Zebra se asigna al informe de la etiqueta de caja (T04217). REFERENCIAS — MF Planificación v4.4 (RQ-PLA-04) · funcionalidad Libus existente.',
     steps: [
       { n: '01', label: 'Tabla de códigos', lane: 'pla', variant: 'pla',
         title: 'Tabla de códigos de cliente por producto',
@@ -558,8 +558,8 @@ const PROCESSES = {
       },
       { n: '02', label: 'Etiqueta 10 x 15', lane: 'pro', variant: 'pro',
         title: 'Etiqueta de caja de 10 x 15 cm (rollo completo)',
-        desc: 'Asistente «Etiquetas de Cajas» (Fabricación > Operaciones): antes de iniciar producción se selecciona la orden y se imprime el rollo completo o un <em>rango de cajas</em> (ej.: cajas 101-200), en PDF o en la Zebra. La etiqueta tiene dos mitades: datos de la caja con QR, texto orden-caja y «COD. CLIENTE:», y DataMatrix con orden-caja para la cámara.',
-        tags: ['RQ-PRO-16', 'DEV-PRO-03 · DFT10', 'falta la prueba física del DataMatrix con la cámara']
+        desc: 'Asistente «Etiquetas de Cajas» (Fabricación > Operaciones): antes de iniciar producción se selecciona la orden y se imprime el rollo completo o un <em>rango de cajas</em> (ej.: cajas 101-200), en PDF o en la Zebra. Las etiquetas salen <em>de la caja más alta a la más baja</em>, para que en el rollo la primera que se despega sea la caja 1; en una orden con pedidos pendientes salen primero las del último. Si el informe «Etiquetas de Cajas (ZPL)» tiene impresora asignada, el asistente propone «Zebra ZPL»; si no, «PDF». La etiqueta tiene dos mitades: datos de la caja con QR, texto orden-caja y «COD. CLIENTE:», y DataMatrix con orden-caja para la cámara.',
+        tags: ['RQ-PRO-16', 'DEV-PRO-03 · DFT10', 'T04217', 'falta la prueba física del DataMatrix con la cámara', '[ABIERTO] qué Zebra se asigna al informe']
       },
       { n: '03', label: 'Código de cliente', lane: 'sis', variant: 'sis',
         title: 'Código de cliente automático y bloqueo del cliente',
@@ -574,7 +574,7 @@ const PROCESSES = {
       },
       { n: '05', label: 'Impresión directa', lane: 'sis', variant: 'sis2',
         title: 'Impresión directa en la Zebra por la red',
-        desc: 'Con una impresora asignada al informe (Ajustes > Técnico: host, puerto y lenguaje ZPL o PDF), el servidor manda la etiqueta por la red, sin IoT Box y sin descargar el archivo, y avisa si la envió o si falló. Cada envío queda registrado. «Enviado» no garantiza «impreso».',
+        desc: 'Con una impresora asignada al informe (Ajustes > Técnico: host, puerto y lenguaje ZPL o PDF), el servidor manda la etiqueta por la red, sin IoT Box y sin descargar el archivo, y avisa si la envió o si falló. Si el informe de la etiqueta de caja en ZPL tiene impresora asignada, el asistente propone la Zebra. Cada envío queda registrado. «Enviado» no garantiza «impreso».',
         tags: ['RQ-PRO-50', 'DFT59', '[ABIERTO] prueba física con la Zebra · puertos'],
         pill: { color: 'pro', text: '🔧 DFT59 · report_direct_print · módulo transversal' }
       }
@@ -856,7 +856,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1U7F-QQiVvulpB5uYg_6tSVgSTCQnEJFM/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.9'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.9 · 15-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/11tOhSnuR_JrMIUq1JTPLuO7pOTXppK-Y/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.10'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.10 · 15-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -885,7 +885,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.9 (20261215_Sistemas_Produccion_MF_v5_9). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.10 (20261215_Sistemas_Produccion_MF_v5_10). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
