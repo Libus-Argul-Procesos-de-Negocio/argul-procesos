@@ -318,7 +318,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.8 · alineado con MF Producción v5.8</footer>
+<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.9 · alineado con MF Producción v5.9</footer>
 
 <script>
 /* ================================================================= */
@@ -606,7 +606,7 @@ const PROCESSES = {
     steps: [
       { n: '01', label: 'Notif. Rápida', lane: 'pro', variant: 'pro2',
         title: 'Notificación Rápida desde la computadora (alternativa)',
-        desc: 'Fabricación > Operaciones > Notificación Rápida de Producción: orden, cantidad y operario con PIN. Al buscar la orden, sugiere como cantidad un palet del terminado (cajas por palet × unidades por caja) o el remanente si queda menos de un palet; sin palet configurado, lo pendiente. El operario puede cambiarla (T02821). Controla el consumo de los componentes retrógrados, reparte el consumo entre lotes y no deja notificar dos veces el mismo palet. Si se notifica más que lo pendiente, amplía la OF. Al notificar, aquí o con «Producir» desde la OF, el sistema imprime solo la etiqueta de contenedor de cada palet en la impresora directa de la compañía (Zebra 2), la misma que usa la cámara, y el PDF del paquete en la impresora de reporte o, si no hay, en el navegador. Una falla de impresión queda en el chatter y no corta la notificación (T02822).',
+        desc: 'Fabricación > Operaciones > Notificación Rápida de Producción: orden, cantidad y operario con PIN. Al buscar la orden, sugiere como cantidad un palet del terminado (cajas por palet × unidades por caja) o el remanente si queda menos de un palet; sin palet configurado, lo pendiente. El operario puede cambiarla (T02821). Controla el consumo de los componentes retrógrados, reparte el consumo entre lotes y no deja notificar dos veces el mismo palet. Si se notifica más que lo pendiente, amplía la OF. Al notificar, aquí o con «Producir» desde la OF, el sistema imprime solo la etiqueta de contenedor de cada palet en la impresora directa de la compañía (Zebra 2), la misma que usa la cámara, y el PDF del paquete (etiqueta de Producción en hoja A4 apaisada, T03723) en la impresora de reporte o, si no hay, en el navegador. Una falla de impresión queda en el chatter y no corta la notificación (T02822).',
         tags: ['RQ-PRO-18', 'DEV-PRO-03 · DFT10', 'DFT59', 'T02821', 'T02822', '[ABIERTO] notificar de más (T01923)', '[ABIERTO] redondeo del remanente', '[ABIERTO] una Zebra por máquina o por CD']
       },
       { n: '02', label: 'Cámara por palet', lane: 'sis', variant: 'sis',
@@ -622,8 +622,8 @@ const PROCESSES = {
       },
       { n: '04', label: 'Impresión automática', lane: 'sis', variant: 'sis',
         title: 'Impresión automática al notificar',
-        desc: 'Al quedar hecha la notificación, Odoo imprime la etiqueta de contenedor y la etiqueta de Producción en las impresoras de red (DFT59), sin intervención del operario.',
-        tags: ['RQ-PRO-19', 'DEV-PRO-03 · DFT10', 'falta la impresora definitiva y la carga de la láser']
+        desc: 'Al quedar hecha la notificación, Odoo imprime la etiqueta de contenedor y la etiqueta de Producción en las impresoras de red (DFT59), sin intervención del operario. La etiqueta de Producción sale en una hoja A4 apaisada. Lleva producto, código y lote en grande, OP, origen, fecha y hora, N.° de contenedor con su código de barras y la línea del contenedor (una sola por OF). Si sigue un control de calidad, suma «QC» con la operación siguiente y los campos Resultado, Legajo y Observaciones para completar a mano (T03723).',
+        tags: ['RQ-PRO-19', 'DEV-PRO-03 · DFT10', 'T03723 · hoja A4 apaisada con QC', 'falta la impresora definitiva y la carga de la láser']
       },
       { n: '05', label: 'Operario y PIN', lane: 'pro', variant: 'pro2',
         title: 'Puesto compartido con operario identificado por PIN',
@@ -856,7 +856,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1CAHfgZHq97qT13JPROtxsEd5m7PfevHY/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.8'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.8 · 15-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1U7F-QQiVvulpB5uYg_6tSVgSTCQnEJFM/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.9'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.9 · 15-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -885,7 +885,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.8 (20261215_Sistemas_Produccion_MF_v5_8). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.9 (20261215_Sistemas_Produccion_MF_v5_9). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
