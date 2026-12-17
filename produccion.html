@@ -318,7 +318,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.12 · alineado con MF Producción v5.12</footer>
+<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.13 · alineado con MF Producción v5.13</footer>
 
 <script>
 /* ================================================================= */
@@ -611,14 +611,14 @@ const PROCESSES = {
       },
       { n: '02', label: 'Cámara por palet', lane: 'sis', variant: 'sis',
         title: 'Notificación por palet con la cámara',
-        desc: 'La cámara lee el DataMatrix de cada caja en la estrechadora y envía un POST por palet a la API de Odoo, con token. Odoo controla que la orden esté lista (confirmada, con lote del terminado y lotes de componentes), notifica el palet completo o nada, consume los retrógrados, arma el palet y deja el pendiente. Una caja repetida se rechaza; un palet mayor a lo pendiente entra completo.',
-        tags: ['RQ-PRO-19', 'DEV-PRO-03 · DFT10', 'falta la prueba física con la cámara'],
+        desc: 'La cámara lee el DataMatrix de cada caja en la estrechadora y envía un POST por palet a la API de Odoo, con token. Odoo controla que la orden esté lista (confirmada, con lote del terminado y lotes de componentes), notifica el palet completo o nada, consume los retrógrados, arma el palet y deja el pendiente. Una caja repetida se rechaza: el rechazo nombra la notificación vigente que ya tiene las cajas, con su estado, la OF y el palet, y las nombra a todas si son varias. Una notificación anulada ya liberó sus cajas y no bloquea (T04188). Un palet mayor a lo pendiente entra completo.',
+        tags: ['RQ-PRO-19', 'DEV-PRO-03 · DFT10', 'T04188 · el rechazo nombra la notificación', 'falta la prueba física con la cámara'],
         pill: { color: 'pro', text: '🔧 DEV-PRO-03 · DFT10 · API de Odoo · por palet, todo o nada' }
       },
       { n: '03', label: 'Registro y reproceso', lane: 'sis', variant: 'sis2',
         title: 'Registro de cada envío y reproceso',
-        desc: 'Cada envío de la cámara queda registrado con su resultado. Un envío con error se puede reprocesar a mano desde el registro, una vez corregida la causa.',
-        tags: ['RQ-PRO-19', 'DEV-PRO-03 · DFT10', 'registro de notificaciones']
+        desc: 'Cada envío de la cámara queda registrado con su resultado. Un envío con error se puede reprocesar a mano desde el registro, una vez corregida la causa. Si las cajas ya estaban notificadas, «Último error» nombra la notificación que las tiene, con su estado, la OF y el palet. Si la cámara vuelve a mandar un palet que había quedado en error, se reprocesa ese mismo registro, no se crea uno nuevo, y la respuesta lo avisa (T04188).',
+        tags: ['RQ-PRO-19', 'DEV-PRO-03 · DFT10', 'registro de notificaciones', 'T04188']
       },
       { n: '04', label: 'Impresión automática', lane: 'sis', variant: 'sis',
         title: 'Impresión automática al notificar',
@@ -856,7 +856,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1VYqRcxb2KxurbTP0gb9zN5USRWJO7Yjm/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.12'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.12 · 17-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1kqS87NwC6mHJ_bngY3h5cA1SfylalAmK/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.13'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.13 · 17-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -885,7 +885,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.12 (20261217_Sistemas_Produccion_MF_v5_12). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.13 (20261217_Sistemas_Produccion_MF_v5_13). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
