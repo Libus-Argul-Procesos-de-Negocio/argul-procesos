@@ -318,7 +318,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.11 · alineado con MF Producción v5.11</footer>
+<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.12 · alineado con MF Producción v5.12</footer>
 
 <script>
 /* ================================================================= */
@@ -491,9 +491,9 @@ const PROCESSES = {
         pill: { color: 'pro', text: '🔧 DFT41 · ajustes en libus_mrp · compartido con Libus, detrás de ajustes apagados por defecto' }
       },
       { n: '04', label: 'Lote del terminado', lane: 'sis', variant: 'sis2',
-        title: 'Lote del terminado al confirmar la OF',
-        desc: 'Con el ajuste «Asignar lote del terminado al confirmar» del tipo de operación (apagado por defecto), al confirmar una OF de producto con lote se genera el lote del terminado; vale también para el MRP y para Copiar OF, y el pedido pendiente lo hereda. La notificación por cámara exige el lote del terminado asignado.',
-        tags: ['RQ-PRO-40', 'DFT41', '[ABIERTO] activar el ajuste en Test']
+        title: 'Lote del terminado: asignación al confirmar y bloqueo',
+        desc: 'Con el ajuste «Asignar lote del terminado al confirmar» del tipo de operación (apagado por defecto), al confirmar una OF de producto con lote se genera el lote del terminado; vale también para el MRP y para Copiar OF, y el pedido pendiente lo hereda. La notificación por cámara exige el lote del terminado asignado. Una vez guardado, el lote del terminado queda de solo lectura: solo Producción / Administrador lo cambia o lo vacía, en la OF y en las líneas del terminado (T04216). El primer lote se asigna igual que antes. La cámara, la Notificación Rápida y el pedido pendiente conservan el lote de la OF.',
+        tags: ['RQ-PRO-40', 'DFT41', 'T04216', 'solo lectura salvo Producción / Administrador', '[ABIERTO] activar el ajuste en Test']
       },
       { n: '05', label: 'OF impresa', lane: 'pro', variant: 'pro2',
         title: 'OF impresa con QR para Calidad',
@@ -856,7 +856,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/12y4Z2nrt_P4bV-vr-P8AOTSWWebkixft/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.11'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.11 · 15-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1VYqRcxb2KxurbTP0gb9zN5USRWJO7Yjm/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.12'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.12 · 17-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -885,7 +885,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.11 (20261215_Sistemas_Produccion_MF_v5_11). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.12 (20261217_Sistemas_Produccion_MF_v5_12). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
