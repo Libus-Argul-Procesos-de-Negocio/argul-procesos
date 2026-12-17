@@ -326,7 +326,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · GESTIÓN DE CALIDAD · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.15 · alineado con MF Calidad v5.15</footer>
+<footer>ODOO 17 ENTERPRISE · GESTIÓN DE CALIDAD · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.16 · alineado con MF Calidad v5.16</footer>
 
 <script>
 /* ================================================================= */
@@ -388,8 +388,8 @@ const PROCESSES = {
       },
       { n: '03', label: 'Instrucciones', lane: 'cal', variant: 'cal',
         title: 'Instrucciones por punto de control y evaluación de la muestra',
-        desc: 'Cada punto muestra descripción, criterio OK/NOK o medición con rango de tolerancia (evaluación automática). Con un plan de muestreo, el control dice en cajas cuánto revisar y con cuántas cajas defectuosas se acepta (ej.: «Lote 20 cajas (500 u, 25 u/caja) → revisar 4 cajas; se acepta sin cajas defectuosas (se rechaza con 1)»); el inspector carga las <em>Cajas defectuosas</em> (una caja es defectuosa si tiene al menos una pieza mala) y pulsa <em>Evaluar muestra</em>. Si el plan es por unidades o el producto no tiene empaque, va en unidades.',
-        tags: ['RQ-CAL-02', 'DFT45', 'T02825', 'verificar imágenes de referencia']
+        desc: 'Cada punto muestra descripción, criterio OK/NOK o medición con rango de tolerancia (evaluación automática). Con un plan de muestreo, el control dice en cajas cuánto revisar y con cuántas cajas defectuosas se acepta (ej.: «Lote 20 cajas (500 u, 25 u/caja) → revisar 4 cajas; se acepta sin cajas defectuosas (se rechaza con 1)»); el inspector carga las <em>Cajas defectuosas</em> (una caja es defectuosa si tiene al menos una pieza mala) y pulsa <em>Evaluar muestra</em>. Si el plan es por unidades o el producto no tiene empaque, va en unidades. Si el tipo de operación tiene <em>Muestreo: decidir solo con Evaluar muestra</em> (apagado en Argul Argentina), es la única forma de decidir: Aprobar, Falla y Rechazar Parcial no aparecen.',
+        tags: ['RQ-CAL-02', 'DFT45', 'T02825', 'decidir solo con Evaluar muestra · T04179', 'verificar imágenes de referencia']
       },
       { n: '04', label: 'Control por palet o lote', lane: 'cal', variant: 'cal',
         title: 'Control por palet o por lote del proveedor',
@@ -399,8 +399,8 @@ const PROCESSES = {
       },
       { n: '05', label: 'Muestreo por norma', lane: 'sis', variant: 'sis2',
         title: 'Planes de muestreo por norma o por porcentaje, en cajas',
-        desc: 'Planes por tabla de rangos de lote (letra, muestra, Ac, Re, 100 %) o por porcentaje del lote. Viene precargada la ANSI/ASQ Z1.4 (equivalente a ISO 2859-1 / IRAM 15), nivel II, AQL 0,65 a 6,5. Cada plan tiene una <em>Unidad de muestreo</em>: <em>Cajas</em> (por defecto; los planes existentes quedaron en Cajas) o <em>Unidades</em>. Por cajas, el lote es la cantidad de cajas (unidades ÷ unidades por caja del empaque, redondeado hacia arriba) y la tabla se lee en cajas; sin empaque, el control va en unidades y avisa. Hasta Ac aprueba y desde Re rechaza, lo que dispara la liberación o el rechazo automático. Los administra Calidad / Administrador.',
-        tags: ['RQ-CAL-04', 'DFT45', 'T02825', 'rige también en producción'],
+        desc: 'Planes por tabla de rangos de lote (letra, muestra, Ac, Re, 100 %) o por porcentaje del lote. Viene precargada la ANSI/ASQ Z1.4 (equivalente a ISO 2859-1 / IRAM 15), nivel II, AQL 0,65 a 6,5. Cada plan tiene una <em>Unidad de muestreo</em>: <em>Cajas</em> (por defecto; los planes existentes quedaron en Cajas) o <em>Unidades</em>. Por cajas, el lote es la cantidad de cajas (unidades ÷ unidades por caja del empaque, redondeado hacia arriba) y la tabla se lee en cajas; sin empaque, el control va en unidades y avisa. Hasta Ac aprueba y desde Re rechaza, lo que dispara la liberación o el rechazo automático. Los administra Calidad / Administrador. En el tipo de operación, <em>Muestreo: decidir solo con Evaluar muestra</em> (apagado por defecto) deja decidir solo con la muestra. Oculta y bloquea Aprobar, Falla, Rechazar Parcial y Medir, también en el asistente del traslado, y nadie puede forzar la decisión. Si la tabla no cubre el lote, se decide a mano con un aviso. En Argul Argentina está apagado.',
+        tags: ['RQ-CAL-04', 'DFT45', 'T02825', 'decidir solo con Evaluar muestra · T04179 (apagado)', 'rige también en producción'],
         pill: { color: 'dep', text: '⚠ ABIERTO · norma, nivel y AQL definitivos · tablas de muestreo de SAP · caja defectuosa con una pieza mala · planes que quedan en «Unidades»' }
       },
       { divider: 'DECISIÓN DE CALIDAD — Primer control, análisis y liberación' },
@@ -665,7 +665,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1F9HL-nvISx8cAqspT9A0L8XQZVKeWX-j/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔬 GESTIÓN DE CALIDAD'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.15'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.15 · 15-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1ps0Af_rJsfeKrxP0AbV7QKhBEx0llCuc/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🔬 GESTIÓN DE CALIDAD'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.16'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.16 · 17-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -694,7 +694,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 4 procesos del área de Gestión de Calidad. <strong>Natalia Cascardo</strong> es la Key User. Calidad es un área cross de soporte a todas las demás áreas. Controla recepción y producción con los módulos de calidad de Odoo 17 Enterprise y desarrollos propios (<strong>libus_calidad</strong>, <strong>quality_alert_disposition</strong>, <strong>quality_operator_pin</strong>), en dos instancias: primer control y análisis. El circuito RMA se gestiona con <strong>OCA/rma</strong> (17.0) y la orden de devolución del DFT48. Alineado con el MF Calidad v5.15 (20261215_Sistemas_Calidad_MF_v5_15). Los procesos de Producción se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 4 procesos del área de Gestión de Calidad. <strong>Natalia Cascardo</strong> es la Key User. Calidad es un área cross de soporte a todas las demás áreas. Controla recepción y producción con los módulos de calidad de Odoo 17 Enterprise y desarrollos propios (<strong>libus_calidad</strong>, <strong>quality_alert_disposition</strong>, <strong>quality_operator_pin</strong>), en dos instancias: primer control y análisis. El circuito RMA se gestiona con <strong>OCA/rma</strong> (17.0) y la orden de devolución del DFT48. Alineado con el MF Calidad v5.16 (20261217_Sistemas_Calidad_MF_v5_16). Los procesos de Producción se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
