@@ -345,7 +345,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · PLANIFICACIÓN Y ABASTECIMIENTO · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.7 · alineado con MF Planificación v4.7</footer>
+<footer>ODOO 17 ENTERPRISE · PLANIFICACIÓN Y ABASTECIMIENTO · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v4.8 · alineado con MF Planificación v4.8</footer>
 
 <script>
 /* ================================================================= */
@@ -402,7 +402,7 @@ const PROCESSES = {
       },
       { n: '04', label: 'Fechado entregas', lane: 'plan', variant: 'plan2',
         title: 'Fechado: varias fechas comprometidas por línea de PV',
-        desc: 'Una línea de PV (ej.: 3.000.000 u.) admite varias fechas comprometidas, cada una con su cantidad (ej.: 500.000 × 6 semanas), sin duplicar líneas (libus_fechado, DEV-VTA-01 · DFT02, MF Ventas v3.5). Las fechas son planificación: no generan un remito por fecha. El MRP las toma si la compañía elige «Fecha de entrega» en «Fecha de la demanda de ventas en el MRP» (DFT39). <strong>[ABIERTO]</strong> Granularidad semanal en el MRP.',
+        desc: 'Una línea de PV (ej.: 3.000.000 u.) admite varias fechas comprometidas, cada una con su cantidad (ej.: 500.000 × 6 semanas), sin duplicar líneas (libus_fechado, DEV-VTA-01 · DFT02, MF Ventas v3.5). Las fechas son planificación: no generan un remito por fecha. El MRP las toma si la compañía elige «Fecha de entrega» en «Fecha de la demanda de ventas en el MRP» (DFT39). Con el ajuste por compañía «Fecha de entrega por línea», la fecha se carga por línea en el presupuesto y, al confirmar, cada línea con fecha queda fechada con esa fecha (T04178, ventas#51). En Argul el ajuste queda desmarcado. <strong>[ABIERTO]</strong> Granularidad semanal en el MRP.',
         tags: ['RQ-PLA-03', 'DEV-VTA-01 · DFT02', 'DFT39', 'prerrequisito go-live'],
         pill: { color: 'plan', text: '🔧 DEV-VTA-01 · DFT02 implementado · se descartó sale_order_line_date' }
       },
@@ -881,7 +881,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1poEgZFtSSCP6rkWEsPNaXIaJD_nLIxhY/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'📊 PLANIFICACIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.7'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.7 · 17-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1E_E_nKneAukVLfnGrx6aYOCzNL6mKgoh/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'📊 PLANIFICACIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v4.8'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v4.8 · 18-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
