@@ -400,7 +400,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · VENTAS · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v3.11 · alineado con MF Ventas v3.11</footer>
+<footer>ODOO 17 ENTERPRISE · VENTAS · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v3.12 · alineado con MF Ventas v3.12</footer>
 
 <script>
 /* ================================================================= */
@@ -443,8 +443,8 @@ const PROCESSES = {
       },
       { n: '02', label: 'Carga del PV', lane: 'plan', variant: 'plan',
         title: 'Carga del pedido de venta en Odoo',
-        desc: 'El equipo de <em>Planificación / Customer Service</em> (Victoria, Brian, Gastón) recibe la OC y carga el PV en Odoo. El <em>tipo de pedido</em> (local A, local B, exportación, e-commerce, productos propios) se calcula desde el cliente con el OCA sale_order_type y condiciona moneda, facturación, documento de entrega y ruta (RQ-VTA-30). La línea muestra el <em>código del cliente</em> y el producto se busca por ese código (tabla OCA que reemplaza a DEV-PLA-01). Con un embalaje y una cantidad de embalaje, la línea recalcula su cantidad (2 × 1.700 = 3.400). La advertencia del cliente se ve fija en la cabecera del pedido, sin bloquear. Con el ajuste «Fecha de entrega por línea» (apagado en Argul), la línea muestra la columna «Fecha de entrega», editable en el presupuesto.',
-        tags: ['RQ-VTA-01', 'RQ-VTA-02', 'RQ-VTA-32', 'RQ-VTA-36', 'DFT35', 'DFT33', 'DEV-PLA-01 · DFT09', 'rol Customer Service']
+        desc: 'El equipo de <em>Planificación / Customer Service</em> (Victoria, Brian, Gastón) recibe la OC y carga el PV en Odoo. El <em>tipo de pedido</em> (local A, local B, exportación, e-commerce, productos propios) se calcula desde el cliente con el OCA sale_order_type y condiciona moneda, facturación, documento de entrega y ruta (RQ-VTA-30). La línea muestra el <em>código del cliente</em> y el producto se busca por ese código (tabla OCA que reemplaza a DEV-PLA-01). Con un embalaje y una cantidad de embalaje, la línea recalcula su cantidad (2 × 1.700 = 3.400). La advertencia del cliente se ve fija en la cabecera del pedido, sin bloquear. Al confirmar, el PV pasa por los controles de todos los módulos instalados: bloqueo del cliente «Carga de pedido», margen (si libus_sale_margin está instalado), distribución analítica e impuestos. Con el ajuste «Fecha de entrega por línea» (apagado en Argul), la línea muestra la columna «Fecha de entrega», editable en el presupuesto.',
+        tags: ['RQ-VTA-01', 'RQ-VTA-02', 'RQ-VTA-32', 'RQ-VTA-36', 'DFT35', 'DFT33', 'DEV-PLA-01 · DFT09', 'rol Customer Service', 'T04285']
       },
       { n: '03', label: 'Fechado de líneas', lane: 'plan', variant: 'plan2',
         title: 'Fechado de entregas por línea',
@@ -764,7 +764,7 @@ function el(tag, attrs={}, ...children){
 /* ROUTE BAR                                                          */
 /* ================================================================= */
 
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1VsW_95tUUi9j2Ez1UaQNrUr2ACapZuSH/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🛒 VENTAS'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v3.11'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v3.11 · 18-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1TOOlJKyR-SN57daqoA3n7xuW-Oi6LtQf/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🛒 VENTAS'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v3.12'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v3.12 · 18-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -794,12 +794,12 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 5 procesos del área de Ventas, según el MF Ventas v3.11 (20261218_Sistemas_Ventas_MF_v3_11). El proceso principal (<strong>P-VTA-1</strong>) cubre el ciclo completo del pedido, con el fechado, los bloqueos con motivo y «Crear entrega», incluyendo devoluciones y RMA; la gestión de precios (<strong>P-VTA-6</strong>) controla vigencia, alerta por línea, frenos y repreciado; el proceso de interfaz (<strong>P-VTA-2</strong>) conecta con Planificación/MRP; las ventas especiales (<strong>P-VTA-3</strong>) cubren circuitos atípicos; y la gestión comercial (<strong>P-VTA-4</strong>) abarca maestros y equipo de ventas. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma muestra los 5 procesos del área de Ventas, según el MF Ventas v3.12 (20261218_Sistemas_Ventas_MF_v3_12). El proceso principal (<strong>P-VTA-1</strong>) cubre el ciclo completo del pedido, con el fechado, los bloqueos con motivo y «Crear entrega», incluyendo devoluciones y RMA; la gestión de precios (<strong>P-VTA-6</strong>) controla vigencia, alerta por línea, frenos y repreciado; el proceso de interfaz (<strong>P-VTA-2</strong>) conecta con Planificación/MRP; las ventas especiales (<strong>P-VTA-3</strong>) cubren circuitos atípicos; y la gestión comercial (<strong>P-VTA-4</strong>) abarca maestros y equipo de ventas. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
     class:'arch-note',
-    html:'<strong>⬢ HANDSHAKE CON PLANIFICACIÓN —</strong> La carga del Pedido de Venta en el sistema la realiza el equipo de <strong>Planificación / Customer Service</strong> (Victoria Gini, Brian, Gastón), no el equipo comercial. El equipo de Ventas (Ernesto, Mariana, Marcelo, Lisandro) gestiona la relación con el cliente: negociación, pricing, seguimiento. Esta separación está alineada con el MF Ventas v3.11 (20261218_Sistemas_Ventas_MF_v3_11) y el MF Planificación v4.4 (RQ-PLA-01).'
+    html:'<strong>⬢ HANDSHAKE CON PLANIFICACIÓN —</strong> La carga del Pedido de Venta en el sistema la realiza el equipo de <strong>Planificación / Customer Service</strong> (Victoria Gini, Brian, Gastón), no el equipo comercial. El equipo de Ventas (Ernesto, Mariana, Marcelo, Lisandro) gestiona la relación con el cliente: negociación, pricing, seguimiento. Esta separación está alineada con el MF Ventas v3.12 (20261218_Sistemas_Ventas_MF_v3_12) y el MF Planificación v4.4 (RQ-PLA-01).'
   }));
 
   const overviewWrap = el('div',{class:'overview-wrap'});
