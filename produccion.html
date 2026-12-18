@@ -318,7 +318,7 @@ body.pres-mode .pres-controls{display:flex}
 
 <div class="routebar" id="routebar"></div>
 <div id="app"></div>
-<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.13 · alineado con MF Producción v5.13</footer>
+<footer>ODOO 17 ENTERPRISE · PRODUCCIÓN · ARGUL Y CÍA. S.A. · PROYECTO SAP/ODOO ARGUL 2026 · v5.14 · alineado con MF Producción v5.14</footer>
 
 <script>
 /* ================================================================= */
@@ -574,8 +574,8 @@ const PROCESSES = {
       },
       { n: '05', label: 'Impresión directa', lane: 'sis', variant: 'sis2',
         title: 'Impresión directa en la Zebra por la red',
-        desc: 'Con una impresora asignada al informe (Ajustes > Técnico: host, puerto y lenguaje ZPL o PDF), el servidor manda la etiqueta por la red, sin IoT Box y sin descargar el archivo, y avisa si la envió o si falló. Si el informe de la etiqueta de caja en ZPL tiene impresora asignada, el asistente propone la Zebra. Cada envío queda registrado. «Enviado» no garantiza «impreso».',
-        tags: ['RQ-PRO-50', 'DFT59', '[ABIERTO] prueba física con la Zebra · puertos'],
+        desc: 'Con una impresora asignada al informe (Ajustes > Técnico: host, puerto y lenguaje ZPL o PDF), el servidor manda la etiqueta por la red, sin IoT Box y sin descargar el archivo, y avisa si la envió o si falló. Si el informe de la etiqueta de caja en ZPL tiene impresora asignada, el asistente propone la Zebra. Cada envío queda registrado. Al notificar, cualquier falla del envío lo pasa a «Error». La tarea programada «Impresión directa: envíos trabados en cola» corre cada 5 minutos y pasa a «Error» los que siguen en cola después de 10 minutos (T04230). «Enviado» no garantiza «impreso».',
+        tags: ['RQ-PRO-50', 'DFT59', 'T04230 · envíos trabados a «Error»', '[ABIERTO] prueba física con la Zebra · puertos'],
         pill: { color: 'pro', text: '🔧 DFT59 · report_direct_print · módulo transversal' }
       }
     ],
@@ -606,8 +606,8 @@ const PROCESSES = {
     steps: [
       { n: '01', label: 'Notif. Rápida', lane: 'pro', variant: 'pro2',
         title: 'Notificación Rápida desde la computadora (alternativa)',
-        desc: 'Fabricación > Operaciones > Notificación Rápida de Producción: orden, cantidad y operario con PIN. Al buscar la orden, sugiere como cantidad un palet del terminado (cajas por palet × unidades por caja) o el remanente si queda menos de un palet; sin palet configurado, lo pendiente. El operario puede cambiarla (T02821). Controla el consumo de los componentes retrógrados, reparte el consumo entre lotes y no deja notificar dos veces el mismo palet. Si se notifica más que lo pendiente, amplía la OF. Al notificar, aquí o con «Producir» desde la OF, el sistema imprime solo la etiqueta de contenedor de cada palet en la impresora directa de la compañía (Zebra 2), la misma que usa la cámara, y el PDF del paquete (etiqueta de Producción en hoja A4 apaisada, T03723) en la impresora de reporte o, si no hay, en el navegador. Las etiquetas salen por la impresora recién cuando la notificación queda confirmada: si se revierte, no se imprime nada (T04215). Una falla de impresión queda en el chatter y no corta la notificación (T02822). Si falla el envío del PDF a la impresora de reporte, ya no baja al navegador y se reimprime desde la orden o desde el paquete.',
-        tags: ['RQ-PRO-18', 'DEV-PRO-03 · DFT10', 'DFT59', 'T02821', 'T02822', 'T04215', '[ABIERTO] notificar de más (T01923)', '[ABIERTO] redondeo del remanente', '[ABIERTO] una Zebra por máquina o por CD']
+        desc: 'Fabricación > Operaciones > Notificación Rápida de Producción: orden, cantidad y operario con PIN. Al buscar la orden, sugiere como cantidad un palet del terminado (cajas por palet × unidades por caja) o el remanente si queda menos de un palet; sin palet configurado, lo pendiente. El operario puede cambiarla (T02821). Controla el consumo de los componentes retrógrados, reparte el consumo entre lotes y no deja notificar dos veces el mismo palet. Si se notifica más que lo pendiente, amplía la OF. Al notificar, aquí o con «Producir» desde la OF, el sistema imprime solo la etiqueta de contenedor de cada palet en la impresora directa de la compañía (Zebra 2), la misma que usa la cámara, y el PDF del paquete (etiqueta de Producción en hoja A4 apaisada, T03723) en la impresora de reporte o, si no hay, en el navegador. Las etiquetas salen por la impresora recién cuando la notificación queda confirmada: si se revierte, no se imprime nada (T04215). Una falla de impresión queda en el chatter y no corta la notificación (T02822). Si falla el envío del PDF a la impresora de reporte, ya no baja al navegador y se reimprime desde la orden o desde el paquete. Cualquier falla del envío, o un envío que sigue en cola más de 10 minutos, pasa a «Error» con la nota en la OF. No se reintenta solo (T04230).',
+        tags: ['RQ-PRO-18', 'DEV-PRO-03 · DFT10', 'DFT59', 'T02821', 'T02822', 'T04215', 'T04230', '[ABIERTO] notificar de más (T01923)', '[ABIERTO] redondeo del remanente', '[ABIERTO] una Zebra por máquina o por CD']
       },
       { n: '02', label: 'Cámara por palet', lane: 'sis', variant: 'sis',
         title: 'Notificación por palet con la cámara',
@@ -622,8 +622,8 @@ const PROCESSES = {
       },
       { n: '04', label: 'Impresión automática', lane: 'sis', variant: 'sis',
         title: 'Impresión automática al notificar',
-        desc: 'Al quedar hecha la notificación, Odoo imprime la etiqueta de contenedor y la etiqueta de Producción en las impresoras de red (DFT59), sin intervención del operario. Los documentos salen recién cuando la notificación queda confirmada: mientras tanto la impresión queda «En cola» y después pasa a «Enviada» o a «Con problemas», con su nota. Si la notificación se revierte, no sale nada (T04215). La etiqueta de Producción sale en una hoja A4 apaisada. Lleva producto, código y lote en grande, OP, origen, fecha y hora, N.° de contenedor con su código de barras y la línea del contenedor (una sola por OF). Si sigue un control de calidad, suma «QC» con la operación siguiente y los campos Resultado, Legajo y Observaciones para completar a mano (T03723).',
-        tags: ['RQ-PRO-19', 'DEV-PRO-03 · DFT10', 'T03723 · hoja A4 apaisada con QC', 'T04215 · imprime al confirmar', 'falta la impresora definitiva y la carga de la láser']
+        desc: 'Al quedar hecha la notificación, Odoo imprime la etiqueta de contenedor y la etiqueta de Producción en las impresoras de red (DFT59), sin intervención del operario. Los documentos salen recién cuando la notificación queda confirmada: mientras tanto la impresión queda «En cola» y después pasa a «Enviada» o a «Con problemas», con su nota. Si la notificación se revierte, no sale nada (T04215). Ningún envío queda «En cola» para siempre. Cualquier falla del envío pasa la impresión a «Con problemas». Si falla al registrar el resultado, la nota avisa que la impresora puede haberlo recibido: revisarla antes de reimprimir. Una tarea programada pasa a «Error» los envíos que siguen en cola después de 10 minutos. No hay reintento automático: se reimprime a mano (T04230). La etiqueta de Producción sale en una hoja A4 apaisada. Lleva producto, código y lote en grande, OP, origen, fecha y hora, N.° de contenedor con su código de barras y la línea del contenedor (una sola por OF). Si sigue un control de calidad, suma «QC» con la operación siguiente y los campos Resultado, Legajo y Observaciones para completar a mano (T03723).',
+        tags: ['RQ-PRO-19', 'DEV-PRO-03 · DFT10', 'T03723 · hoja A4 apaisada con QC', 'T04215 · imprime al confirmar', 'T04230 · ningún envío trabado en cola', 'falta la impresora definitiva y la carga de la láser']
       },
       { n: '05', label: 'Operario y PIN', lane: 'pro', variant: 'pro2',
         title: 'Puesto compartido con operario identificado por PIN',
@@ -856,7 +856,7 @@ function el(tag, attrs={}, ...children){
 /* ================================================================= */
 /* ROUTE BAR                                                          */
 /* ================================================================= */
-function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1kqS87NwC6mHJ_bngY3h5cA1SfylalAmK/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.13'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.13 · 17-dic-2026'));}
+function renderRouteBar(route){const MF_URL='https://drive.google.com/file/d/1eiemrmhOaqbXvZ7pv4ux7YmEtbN0U4XW/view';const bar=document.getElementById('routebar');bar.innerHTML='';const left=el('div',{class:'routebar-left'});left.appendChild(el('span',{html:'🏭 PRODUCCIÓN'}));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));const center=el('div',{class:'routebar-center'});center.appendChild(el('a',{href:'index.html'},'⬡ Mapa de Procesos (Nivel 1)'));if(route!=='overview'){center.appendChild(el('a',{href:'#/overview'},'📋 Procesos de Negocio (Nivel 2)'));}center.appendChild(el('a',{href:MF_URL,target:'_blank',rel:'noopener noreferrer'},'📄 Ver Modelo Funcional v5.14'));if(route==='overview'){left.appendChild(el('span',{class:'crumb-active'},'PROCESOS DE NEGOCIO'));}else{const proc=PROCESSES[route];left.appendChild(el('span',{},'Procesos de negocio'));left.appendChild(el('span',{class:'crumb-sep',html:'/'}));left.appendChild(el('span',{class:'crumb-active'},proc.code+' · '+proc.shortName));}bar.appendChild(left);bar.appendChild(center);bar.appendChild(el('div',{class:'routebar-right'},'v5.14 · 18-dic-2026'));}
 
 /* ================================================================= */
 /* OVERVIEW VIEW                                                      */
@@ -885,7 +885,7 @@ function renderOverview(){
 
   app.appendChild(el('div',{
     class:'intro-note',
-    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.13 (20261217_Sistemas_Produccion_MF_v5_13). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
+    html:'<strong>⬡ ORIENTACIÓN —</strong> Esta plataforma cubre los 9 procesos del área de Producción. <strong>Natalia Cascardo</strong> es la Key User. Producción ejecuta las órdenes lanzadas por Planificación (Victoria Gini). El molde es un equipo de Mantenimiento con versiones, que gobierna Matricería (<strong>DEV-PRO-05 · DFT07</strong>); no se usa mrp_tool_tracking. Alineado con el MF Producción v5.14 (20261218_Sistemas_Produccion_MF_v5_14). Los procesos de Gestión de Calidad se documentan en un MF y HTML separados. Hacé click en cualquier tarjeta para ver el flujo detallado.'
   }));
 
   app.appendChild(el('div',{
